@@ -134,7 +134,7 @@ format: list of fields where for each field the list is
 
 * `with_wandb = True` = use weights and biases as logger (highly recommended). Usually use `%>wandb offline` to switch to disable syncing with server
 
-`with_mixed_precision = True` = use mixed precision
-`n_size = [36, 0.25*9*6, 0.25*9*12]` = (new!) control source size: [time steps, latitude steps, longitude steps]. redundant wrt num_tokez and tokens_size above.
-`num_samples_per_epoch = 1024` = (new!) number of samples per epoch
-`num_samples_validate = 128` = (new!) number of samples used in the validate step
+* `with_mixed_precision = True` = use mixed precision
+* `n_size = [36, 0.25*9*6, 0.25*9*12]` = (new!) control source size: [time steps, latitude steps, longitude steps]. redundant wrt num_tokez and tokens_size above.
+* `num_samples_per_epoch = 1024` = (new!) number of samples per epoch
+* `num_samples_validate = 128` = (new!) number of samples used in the validate step
