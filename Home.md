@@ -1,5 +1,0 @@
-* architecture
-* trainer
-* evaluator
-* glossary
-
