@@ -1,5 +1,9 @@
 # Introduction
 
+<p align="center">
+<img width="666"  alt="Screenshot 2024-03-28 at 17 23 26" src="https://github.com/iluise/atmorep_analysis/assets/72020169/606a0241-1b7d-46f3-bfee-4473ab9dee7b">
+</p>
+
 The training can be launched with:
 
 ````
