@@ -60,7 +60,7 @@ This is an adaptation of the BERT style masking training protocol. The tokens ar
 This option is the default option used for training the AtmoRep core model. 
 
 
-## Forecast:
+## Forecast
 The `forecast` option aims at optimising the training for the forecasting task. It has been used to fine-tune AtmoRep for forecasting.
 It is considered as a special case of the BERT strategy, in which the source cube gets all the last time step(s) completely masked for prediction. 
 
@@ -69,7 +69,7 @@ It is considered as a special case of the BERT strategy, in which the source cub
 * number of forecasted tokens: `cf.forecast_num_tokens = 2` (default = 2)
 **Important**: the first parameter controls the _total_ number of tokens loaded into `source`. The second parameter controls the number of _masked_ tokens in time, _within_ the loaded cube. No roll-out is implemented at the moment so `forecast_num_tokens` cannot be larger than `cf.fields[i][3][0]`! 
 
-## Temporal Interpolation:
+## Temporal Interpolation
 The `temporal_interpolation` option aims at optimising the training for the temporal interpolation task. It has been used to fine tune AtmoRep for temporal interpolation. It is again considered as a special case for the BERT strategy, in which the intermediate tokens in time are masked. Masked tokens:
 `````
 idx_time_mask = int( np.floor(num_tokens[0] / 2.))  # TODO: masking of multiple time steps
@@ -80,10 +80,10 @@ Important: be careful if you use this option. it might be out-dated!
 **Parameters: **
 * number of loaded tokens in time:  `cf.fields[i][3][0]` 
  
-## Forecast One Shot:
+## Forecast One Shot
 The option `forecast_1shot` is a special case of forecasting in which only the last layer of tokens (in time) is masked. This is considered as a zero-shot task for the model and it has been used mostly for testing/validation purposes. 
 
-## Identity and Total Mask:
+## Identity and Total Mask
 The option `identity` does not mask any token, while the option `totalmask` masks all tokens in source. They can both be used mainly for testing and debbugging purposes. 
 
 
@@ -96,34 +96,34 @@ cf.losses = ['mse', 'stats']
 
 The final loss in this case will be the *sum* of the two terms. The supported losses are defined in `trainer.py` ( `def loss( self, preds, batch_idx = 0)`: 
 
-#### MSE Loss:
+#### MSE Loss
 * option: `mse`
 * Description: MSE loss is based on the usual mean square error. 
 
-#### MSE ensemble Loss:  
+#### MSE ensemble Loss  
 * option: `mse_ensemble`
 * Description: it is the MSE loss computed for each ensemble member separately and then averaged.  
 
-#### Statistical Loss:
+#### Statistical Loss
 * option: `stats`
 * Description: statistical loss. Generalized cross entroy loss for continuous distributions. Refer to paper for a detailed explanation
 
-#### Statistical Loss - Area:
+#### Statistical Loss - Area
 * option: `stats_area`
 * Description: based on `torch.special.erf` (error function), computed as [link](https://pytorch.org/docs/stable/special.html#torch.special.erf).
 
-#### CRPS Loss:
+#### CRPS Loss
 * option: `crps`
 * Description: Loss based on the continuous ranked probability score. see _Eq. A2 in S. Rasp and S. Lerch. Neural networks for postprocessing ensemble weather forecasts. Monthly Weather Review, 146(11):3885 – 3900, 2018._
 
 
-# Output:
+# Output
 
 The output of `train.py` is:
 1. A new directory inside `atmorep/results` named with the `wandb_id` (weights and biases id) of the run. The folder contains a `json` file with the configuration.
 2. A new directory inside `atmorep/models` named with the `wandb_id` (weights and biases id) of the run and containing the model weights.
 
-#### (JSC specific) Slurm:
+#### (JSC specific) Slurm
 Depending on the script you use, when you launch the runs on slurm you might have three additional files:
 3. An output file `output/output_XXXXXX.txt` with the log. `XXXXXX` here is the number associated with the `slurm` ID of the job (remember to note it down when you launch your job!). The `wandb_id` is saved within this file, just `grep` it.
 4. Two log files in `logs/*XXXXX*.err` and `logs/*XXXXX*.out` again named with the `slurm` ID of the job containing the errors and the output from the shell scripts. 
