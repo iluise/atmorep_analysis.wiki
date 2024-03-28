@@ -80,17 +80,15 @@ Important: be careful if you use this option. it might be out-dated!
 **Parameters: **
 * number of loaded tokens in time:  `cf.fields[i][3][0]` 
  
-## forecast_1shot
+## Forecast One Shot:
 The option `forecast_1shot` is a special case of forecasting in which only the last layer of tokens (in time) is masked. This is considered as a zero-shot task for the model and it has been used mostly for testing/validation purposes. 
 
 ## Identity and Total Mask:
 The option `identity` does not mask any token, while the option `totalmask` masks all tokens in source. They can both be used mainly for testing and debbugging purposes. 
 
 
-***
 
-
-## Supported Losses
+# Supported Losses
 The loss computation is modular and defined by the following parameter in the config:
 ````
 cf.losses = ['mse', 'stats']
@@ -118,15 +116,17 @@ The final loss in this case will be the *sum* of the two terms. The supported lo
 * option: `crps`
 * Description: Loss based on the continuous ranked probability score. see _Eq. A2 in S. Rasp and S. Lerch. Neural networks for postprocessing ensemble weather forecasts. Monthly Weather Review, 146(11):3885 – 3900, 2018._
 
-***
 
-## Output:
+# Output:
 
 The output of `train.py` is:
-1. A new directory inside `atmorep/results` named with the `wandb_id` (weights and biases id) of the run, containing the `json` file of the run configuration.
-2. A new directory inside `atmorep/models` named again with the `wandb_id` (weights and biases id) of the run, containing the model weights.
+1. A new directory inside `atmorep/results` named with the `wandb_id` (weights and biases id) of the run. The folder contains a `json` file with the configuration.
+2. A new directory inside `atmorep/models` named with the `wandb_id` (weights and biases id) of the run and containing the model weights.
+
+#### (JSC specific) Slurm:
+Depending on the script you use, when you launch the runs on slurm you might have three additional files:
 3. An output file `output/output_XXXXXX.txt` with the log. `XXXXXX` here is the number associated with the `slurm` ID of the job (remember to note it down when you launch your job!). The `wandb_id` is saved within this file, just `grep` it.
-4. Two log files in `logs/*XXXXX*.err` and `logs/*XXXXX*.out` again named with the `slurm` ID of the job. 
+4. Two log files in `logs/*XXXXX*.err` and `logs/*XXXXX*.out` again named with the `slurm` ID of the job containing the errors and the output from the shell scripts. 
 
  
  
