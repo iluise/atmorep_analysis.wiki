@@ -17,7 +17,7 @@ mode, options = 'BERT', {'years_test' : [2021], 'fields[0][2]' : [123], 'attenti
 ````
 this examples runs the 'BERT' mode for 2021, model level 123, without storing the attention maps (generally very time/memory consuming).
 
-### Forecast:
+### Forecast
 The option `forecast` evaluates the model for the forecasting task, so completely masking the last N tokens in time, with N defined by `forecast_num_tokens`. \
 example:
 ````
@@ -28,7 +28,7 @@ For longer time-windows e.g. 12h forecast: forecast_num_tokens = 4.
 
 **Note:** Please remember that these are masked tokens within the pre-loaded `source` hypercube, so `forecast_num_tokens < num_tokens[0]`. The case `forecast_num_tokens = num_tokens[0]` works, but is not meaningful either, as all the source cube would be masked.
 
-### Global Forecast:
+### Global Forecast
 The option `global_forecast` runs the model in forecast mode, but tiling the globe so the tokens form a global forecast (-90,90 lat - 0,360 lon). \
 example: 
 
@@ -44,18 +44,18 @@ this examples runs a global forecast of 3h ('forecast_num_tokens' : 1), with lea
 ***
 In the following we report less used evaluation options, which might not work out of the box due to backward compatibility issues:
 
-### Fixed location:
+### Fixed location
 The option `fixed_location` evaluates the model fixing the center of the tokens to a specific location in space, and randomising over the time dimension. 
 
-### Temporal Interpolation:
+### Temporal Interpolation
 The option `temporal_interpolation` evaluates the model for the temporal interpolation task, so masking intermediate tokens, exactly as described in Trainer ?????????. 
 
-### Global Forecast within a spatial sub-region:
+### Global Forecast within a spatial sub-region
 the option `global_forecast_range` evaluates the model in global forecast (see above), but for N consecutive steps starting from a single lead_time defined by `cur_date`. The number of steps is defined by the `num_steps` parameter. 
 
 
 
-# Output:
+# Output
 
 The output of the evaluation step is a set of `.zarr` files. Example:
 - `model_idc96xrbip.json`  = model settings used in the evaluation phase
