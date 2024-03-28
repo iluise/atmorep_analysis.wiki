@@ -1,4 +1,4 @@
-# Analysis code:
+# Analysis code
 
 We provide an analysis package with some examples of analysis scripts for each application supported by AtmoRep. \
 The package is located here: [AtmoRep analysis code](https://github.com/iluise/atmorep_analysis/). In particular, we provide a data interface to read the content of the saved `zarr` files as `DataArrays`. A brief description of the interface is provided below.  
