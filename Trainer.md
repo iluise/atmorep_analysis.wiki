@@ -11,6 +11,7 @@ srun python atmorep/core/train_multi.py
 ````
 
 See the glossary page for details on each of the options. 
+![image](https://github.com/iluise/atmorep_analysis/assets/72020169/67edf063-0882-464f-8b0d-841182c768d8)
 
 
 # Training strategies
@@ -38,7 +39,7 @@ if not BERT_strategy :
     assert False
 ```
 
-an intuitive sketch of the most used strategies is reported in Figure 1. Each supported strategy is briefly described below. 
+an intuitive sketch of the two most used strategies is reported in the Figure above. Each supported strategy is briefly described below. 
 
 ## BERT
 
