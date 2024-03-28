@@ -2,12 +2,20 @@
 # Architecture
 
 This section gives an overview of the code workflow with a brief description of each sub-folder of the model Architecture. 
-![image](https://github.com/iluise/atmorep_analysis/assets/72020169/2dc7084d-27f8-4850-9bdf-d31cb44e1891)
+<!-- ![image](https://github.com/iluise/atmorep_analysis/assets/72020169/2dc7084d-27f8-4850-9bdf-d31cb44e1891) -->
 
-<!-- <p align="center">
-<img  width="600" src="https://github.com/iluise/atmorep_analysis/assets/72020169/f736a590-0193-4b4f-b07c-f03ffb0a9c74">
-<img  width="600" src="https://github.com/iluise/atmorep_analysis/assets/72020169/d29ca97b-81ce-405b-bda3-48cea7ea73ef">
-</p> -->
+Figure 1. simple sketch of the training workflow:
+<p align="center">
+<img width = 800 src="https://github.com/iluise/atmorep_analysis/assets/72020169/f736a590-0193-4b4f-b07c-f03ffb0a9c74">
+</p>
+
+Figure 2. simple sketch of the evaluation workflow:
+<p align="center" style="text-align: center;">
+<img width = 800 src="https://github.com/iluise/atmorep_analysis/assets/72020169/d29ca97b-81ce-405b-bda3-48cea7ea73ef">
+
+</p> 
+
+# Modules
 
 #### `atmorep/core`
 It is the main repository as it contains the scripts to launch the training (`train.py`) and evaluation (`evaluation.py`) runs.
