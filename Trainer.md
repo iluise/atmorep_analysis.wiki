@@ -33,12 +33,6 @@ if not BERT_strategy :
     bert_f = prepare_batch_BERT_forecast_field
   elif BERT_strategy == 'temporal_interpolation' :
     bert_f = prepare_batch_BERT_temporal_field
-  elif BERT_strategy == 'forecast_1shot' :
-    bert_f = prepare_batch_BERT_forecast_field_1shot
-  elif BERT_strategy == 'identity' :
-    bert_f = prepare_batch_BERT_identity_field
-  elif BERT_strategy == 'totalmask' :
-    bert_f = prepare_batch_BERT_totalmask_field
   else :
     assert False
 ```
@@ -85,13 +79,6 @@ Important: be careful if you use this option. it might be out-dated!
 **Parameters: **
 * number of loaded tokens in time:  `cf.fields[i][3][0]` 
  
-## Forecast One Shot
-The option `forecast_1shot` is a special case of forecasting in which only the last layer of tokens (in time) is masked. This is considered as a zero-shot task for the model and it has been used mostly for testing/validation purposes. 
-
-## Identity and Total Mask
-The option `identity` does not mask any token, while the option `totalmask` masks all tokens in source. They can both be used mainly for testing and debbugging purposes. 
-
-
 
 # Supported Losses
 The loss computation is modular and defined by the following parameter in the config:
