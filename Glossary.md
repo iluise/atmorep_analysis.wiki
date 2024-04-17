@@ -2,8 +2,8 @@
 * `num_accs_per_task = int( 4 / int( os.environ.get('SLURM_TASKS_PER_NODE', '1')[0] ))` = number of GPUs / accelerators per task
 * `device = init_torch( num_accs_per_task)` = CUDA devices
 * `with_ddp = True`  = activate/deactivate the use of `torch ddp` 
-* `par_rank` = ranking parameter ??? ; taken from `setup_ddp`  
-* `par_size` = size parameter ??? ; taken from `setup_ddp` parameter
+* `par_rank` = ranking parameter ; taken from `setup_ddp`  
+* `par_size` = size parameter ; taken from `setup_ddp` parameter
 * `back_passes_per_step = 4` = number of back passes per step
 
 ### General settings
@@ -27,14 +27,14 @@ format: list of fields where for each field the list is
 * `name` = name of the field (as in the data)
 * `dynamic or static field` = 1: dynamic field, 0: static field (e.g. orography)
 * `embedding dimension` = dimension for the sin/cos embedding e.g. 1024, 512 etc..
-* `device id` = ??????
+* `device id` = cuda device ID
 * `vertical levels` = list of vertical levels, e.g. 123, 105 etc..
 * `num_tokens` = number of tokens in [time, lat, lon] loaded by the model to form the hypercube. It constitutes the total size of `source` (aka the data loaded before masking) 
 * `token_size` = size of each token in [time, lat, lon] given in time steps (time) x grid points (lat) x grid points (lon). e.g. [3, 9, 9] = each token is constituted by 3h in time, 9 grid points in latitude and 3 grid points in longitude
 * `total masking rate` = total fraction of `source` that will be masked
 * `rate masking` = fraction of tokens completely masked substituting the entire token with 0.
 * `rate noising` = fraction of tokens masked by substituting it with random noise
-* `rate for multi-res distortion` = fraction of tokens masked by ???????
+* `rate for multi-res distortion` = fraction of tokens masked with multi-resolution distortion
 
 
 `````
@@ -69,7 +69,7 @@ format: list of fields where for each field the list is
 * `num_patches_per_t_test = 4` = number of patches per time step in testing
 
 #### training params
-* `torch_seed = torch.initial_seed()` = seed used in ????? for ????
+* `torch_seed = torch.initial_seed()` = seed for random masking
 * `batch_size_test = 64` = batch size used for testing 
 * `batch_size_start = 16` = batch size used at the beginning of the training
 * `batch_size_max = 32` = max batch size
@@ -78,16 +78,16 @@ format: list of fields where for each field the list is
 * `num_loader_workers = 8`  = number of workers (memory consuming because to creates a full copy of your data. reduce in case you run out of memory)
 
 #### additional infos
-* `size_token_info = 8` = TODO: get rid of this param. internal parameter do not change it
-* `size_token_info_net = 16` = ???????
-* `grad_checkpointing = True` = ??????
+* `size_token_info = 8` = internal parameter, do not change it. 
+* `size_token_info_net = 16` = dimension of the tail networks
+* `grad_checkpointing = True` = use checkpoints of the gradients
 * `with_cls = False` = Bool - run with or without cls
 
 #### network config
 * `with_layernorm = True` = Do layer normalization
 * `coupling_num_heads_per_field = 1` = number of coupled heads per field
 * `dropout_rate = 0.05` = Dropout rate
-* `learnable_mask = False` = ??????
+* `learnable_mask = False` = use learnable masking
 * `with_qk_lnorm = True` do queues and keys layer normalization
 
 #### encoder
@@ -101,15 +101,15 @@ format: list of fields where for each field the list is
 * `decoder_num_heads = 16` = number of heads in the decoder
 * `decoder_num_mlp_layers = 2` = number of map layers in the decoder
 * `decoder_self_att = False` = do self attention in the decoder
-* `decoder_cross_att_ratio = 0.5` = cross attention ratio ????
-* `decoder_cross_att_rate = 1.0` = cross attention rate ??????
+* `decoder_cross_att_ratio = 0.5` = cross attention ratio in the decoder
+* `decoder_cross_att_rate = 1.0` = cross attention rate in the decoder
 * `decoder_att_type = 'dense'` = attention type for the decoder
 
 #### tail networks
 * `net_tail_num_nets = 16` = number of tail networks (aka number of ensemble members)
 * `net_tail_num_layers = 0` = number of layers in the tail netwokrs
 * `losses = ['mse_ensemble', 'stats']` = list with combination of losses (total: sum of each term). see Trainer for supported losses
-* `optimizer_zero = False` = ?????
+* `optimizer_zero = False` = AdamW (False) or ZeroRedundancyOptimizer (True)
 * `lr_start = 5. * 10e-7` = initial learning rate 
 * `lr_max = 0.00005` = maximum learning rate
 * `lr_min = 0.00004` = minimum learning rate
@@ -124,10 +124,10 @@ format: list of fields where for each field the list is
 * `BERT_fields_synced = False` = apply synchronized / identical masking to all fields (fields need to have same BERT params for this to have effect)
 * `BERT_mr_max = 2` = maximum reduction rate for resolution
 
-* `log_test_num_ranks = 0` = debugging ???????
+* `log_test_num_ranks = 0` = threshold for logging. logging only if cf.par_rank < cf.log_test_num_ranks  
 * `save_grads = False` = save the gradients
 * `profile = False` =. do profiling (TODO: check if still works)
-* `test_initial = True` = ????
+* `test_initial = True` = compute test loss before training (sanity check)
 * `attention = False` = store the attention maps in a file `XXXX_attention.zarr`
 
 * `rng_seed = None` = random seed initialisation
